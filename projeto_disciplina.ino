@@ -32,7 +32,7 @@ void setup(){
   Serial.begin(115200);
 
   pinMode(PINO_RELE, OUTPUT);
-  digitalWrite(PINO_RELE, LOW); 
+  digitalWrite(PINO_RELE, HIGH); 
 
   pinMode(PINO_SENSOR_HALL, INPUT_PULLUP);
   attachInterrupt(digitalPinToInterrupt(PINO_SENSOR_HALL), registrarPulso, FALLING);
@@ -56,14 +56,14 @@ void loop(){
       Serial.println(" C");
 
       if (temperatura > TEMP_MAXIMA) {
-        if (digitalRead(PINO_RELE) == LOW) { 
+        if (digitalRead(PINO_RELE) == HIGH) { 
           Serial.println("--> Temperatura acima de 28C. LIGANDO ATUADOR.");
-          digitalWrite(PINO_RELE, HIGH);
+          digitalWrite(PINO_RELE, LOW);
         }
       } else {
-        if (digitalRead(PINO_RELE) == HIGH) { 
+        if (digitalRead(PINO_RELE) == LOW) { 
           Serial.println("--> Temperatura dentro do limiar. DESLIGANDO ATUADOR.");
-          digitalWrite(PINO_RELE, LOW); 
+          digitalWrite(PINO_RELE, HIGH); 
         }
       }
     }
